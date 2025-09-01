@@ -13,6 +13,11 @@ import { TestPanel } from "./TestPanel";
 import { MiniBarChart } from "./MiniBarChart";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { ActivityChart } from "./ActivityChart";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Book, CreditCard, Diamond, MessageSquare, PlusCircle, Star, Tasks } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 type View = 'dashboard' | 'inbox' | 'lessons' | 'tasks' | 'groups' | 'course-detail';
 
@@ -49,6 +54,90 @@ const CourseDetailView = ({ course, onBack }: { course: Course; onBack: () => vo
   </div>
 );
 
+const LessonsView = () => (
+    <div className="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 p-4">
+      <h3 className="text-xl font-bold mb-4">Lessons</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {DEMO_COURSES.map((course) => (
+          <CourseCard key={course.id} course={course} onToggleWatched={() => {}} />
+        ))}
+        {/* Contoh kursus yang belum dibeli */}
+        <div className="min-w-[250px] flex-shrink-0 bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm opacity-60">
+            <div className="h-32 bg-slate-200 bg-cover bg-center" style={{ backgroundImage: `url(https://picsum.photos/seed/5/300/200)` }} />
+            <div className="p-3 space-y-2">
+                <div className="flex items-center gap-2 text-xs">
+                    <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Data Science</span>
+                </div>
+                <div className="font-medium leading-snug">Data Science 101</div>
+                <div className="flex items-center justify-between">
+                    <span className="text-xs text-slate-500">by Alex Morgan</span>
+                    <Button size="sm" variant="outline">Beli Kursus</Button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+);
+
+const TasksView = () => (
+    <div className="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 p-4">
+        <h3 className="text-xl font-bold mb-4">Tasks</h3>
+        <p className="text-sm text-slate-500 mb-4">Ini adalah tempat untuk mengerjakan kursus Anda. Ini adalah shortcut dari bagian 'Your Lesson' di dashboard.</p>
+        <div className="space-y-4">
+            {DEMO_COURSES.filter(c => c.progress > 0 && c.progress < 100).map(course => (
+                <Card key={course.id}>
+                    <CardHeader>
+                        <CardTitle className="text-base">{course.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex justify-between items-center">
+                            <div>
+                                <p className="text-sm text-slate-500">Progress: {course.progress}%</p>
+                                <div className="w-64 h-2 bg-slate-200 rounded-full mt-1">
+                                    <div className="h-full bg-indigo-600 rounded-full" style={{ width: `${course.progress}%` }}></div>
+                                </div>
+                            </div>
+                            <Button>Lanjutkan Belajar</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+            ))}
+        </div>
+    </div>
+);
+
+const GroupsView = () => (
+    <div className="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 p-4">
+        <h3 className="text-xl font-bold mb-4">Groups</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-base flex items-center gap-2"><MessageSquare className="w-5 h-5" /> UI/UX Design Enthusiasts</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-sm text-slate-600">Diskusi tentang tren terbaru, tools, dan portfolio review.</p>
+                    <div className="flex items-center justify-between mt-4">
+                      <span className="text-xs text-slate-500">1.2k Members</span>
+                      <Button variant="outline">Join Group</Button>
+                    </div>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-base flex items-center gap-2"><MessageSquare className="w-5 h-5" /> React Developers Club</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-sm text-slate-600">Berbagi pengetahuan tentang React, Next.js, dan ekosistemnya.</p>
+                     <div className="flex items-center justify-between mt-4">
+                      <span className="text-xs text-slate-500">874 Members</span>
+                      <Button variant="outline">Join Group</Button>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+    </div>
+);
+
 
 export default function LearningDashboard() {
   const [query, setQuery] = useState("");
@@ -81,11 +170,11 @@ export default function LearningDashboard() {
       case 'inbox':
         return <PlaceholderView title="Inbox" />;
       case 'lessons':
-        return <PlaceholderView title="Lessons" />;
+        return <LessonsView />;
       case 'tasks':
-        return <PlaceholderView title="Tasks" />;
+        return <TasksView />;
       case 'groups':
-        return <PlaceholderView title="Groups" />;
+        return <GroupsView />;
       case 'course-detail':
         return selectedCourse ? <CourseDetailView course={selectedCourse} onBack={() => setActiveView('dashboard')} /> : <PlaceholderView title="Course Detail" />;
       case 'dashboard':
@@ -119,11 +208,45 @@ export default function LearningDashboard() {
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Checkout</AlertDialogTitle>
+                      <AlertDialogTitle>Beli Koin</AlertDialogTitle>
                       <AlertDialogDescription>
-                        Untuk melanjutkan, silakan selesaikan pembayaran Anda atau tambahkan kredit ke akun Anda.
+                        Pilih jumlah koin yang ingin Anda beli untuk melanjutkan.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
+                    <div className="grid grid-cols-2 gap-4">
+                      {[
+                        { amount: 100, price: 'Rp 15.000' },
+                        { amount: 250, price: 'Rp 35.000' },
+                        { amount: 500, price: 'Rp 65.000' },
+                        { amount: 1000, price: 'Rp 120.000' },
+                      ].map(item => (
+                        <div key={item.amount} className="flex items-center p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                          <Diamond className="text-blue-500 mr-3" />
+                          <div>
+                            <div className="font-semibold">{item.amount} Koin</div>
+                            <div className="text-xs text-slate-500">{item.price}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-3 mt-4">Metode Pembayaran</h4>
+                      <RadioGroup defaultValue="bca-va" className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="bca-va" id="bca-va" />
+                              <Label htmlFor="bca-va" className="flex items-center gap-2"><CreditCard className="w-4 h-4" /> BCA Virtual Account</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="gopay" id="gopay" />
+                              <Label htmlFor="gopay" className="flex items-center gap-2"><CreditCard className="w-4 h-4" /> GoPay</Label>
+                          </div>
+                           <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="new" id="new" />
+                              <Label htmlFor="new" className="flex items-center gap-2"><PlusCircle className="w-4 h-4" /> Tambah Metode Baru</Label>
+                          </div>
+                      </RadioGroup>
+                    </div>
+
                     <AlertDialogFooter>
                       <AlertDialogCancel>Batal</AlertDialogCancel>
                       <AlertDialogAction>Lanjutkan ke Pembayaran</AlertDialogAction>
@@ -205,9 +328,9 @@ export default function LearningDashboard() {
           <nav className="text-sm space-y-1">
             <button onClick={() => setActiveView('dashboard')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'dashboard' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Home className="w-4 h-4"/>Dashboard</button>
             <button onClick={() => setActiveView('inbox')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'inbox' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Inbox className="w-4 h-4"/>Inbox</button>
-            <button onClick={() => setActiveView('lessons')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'lessons' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Book className="w-4 h-4"/>Lesson</button>
-            <button onClick={() => setActiveView('tasks')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'tasks' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Grid className="w-4 h-4"/>Task</button>
-            <button onClick={() => setActiveView('groups')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'groups' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Star className="w-4 h-4"/>Group</button>
+            <button onClick={() => setActiveView('lessons')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'lessons' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Book className="w-4 h-4"/>Lesson</button>
+            <button onClick={() => setActiveView('tasks')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'tasks' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Tasks className="w-4 h-4"/>Task</button>
+            <button onClick={() => setActiveView('groups')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'groups' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><MessageSquare className="w-4 h-4"/>Group</button>
           </nav>
 
           <div className="mt-6">
@@ -294,3 +417,5 @@ export default function LearningDashboard() {
     </div>
   );
 }
+
+    
