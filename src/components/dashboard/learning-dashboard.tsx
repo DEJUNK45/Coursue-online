@@ -15,7 +15,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { ActivityChart } from "./ActivityChart";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Book, CreditCard, Diamond, MessageSquare, PlusCircle, Star, Tasks } from "lucide-react";
+import { Book, CreditCard, Diamond, MessageSquare, PlusCircle, ClipboardList } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -329,7 +329,7 @@ export default function LearningDashboard() {
             <button onClick={() => setActiveView('dashboard')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'dashboard' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Home className="w-4 h-4"/>Dashboard</button>
             <button onClick={() => setActiveView('inbox')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'inbox' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Icon.Inbox className="w-4 h-4"/>Inbox</button>
             <button onClick={() => setActiveView('lessons')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'lessons' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Book className="w-4 h-4"/>Lesson</button>
-            <button onClick={() => setActiveView('tasks')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'tasks' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><Tasks className="w-4 h-4"/>Task</button>
+            <button onClick={() => setActiveView('tasks')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'tasks' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><ClipboardList className="w-4 h-4"/>Task</button>
             <button onClick={() => setActiveView('groups')} className={cn("flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left", activeView === 'groups' ? "bg-slate-900 text-white" : "hover:bg-slate-50")}><MessageSquare className="w-4 h-4"/>Group</button>
           </nav>
 
